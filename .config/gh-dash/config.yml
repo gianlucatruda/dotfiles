@@ -1,0 +1,173 @@
+prSections:
+  - title: Drafts
+    filters: >-
+      is:open
+      draft:true
+      author:@me
+
+  - title: Your Open PRs
+    filters: >-
+      is:open
+      draft:false
+      author:@me
+
+  - title: Needs your review
+    filters: >-
+      is:open
+      draft:false
+      review-requested:@me
+
+  - title: Open and unreviewed
+    filters: >-
+      is:open
+      draft:false
+      review:none
+      -author:@me
+      -author:app/tortus-dependency-updater
+      -author:app/tortus-ci
+
+  - title: Returned to you
+    filters: >-
+      is:open
+      draft:false
+      author:@me
+      review:changes_requested
+
+  - title: Approved
+    filters: >-
+      is:open
+      draft:false
+      author:@me
+      review:approved
+
+  - title: Waiting for reviewers
+    filters: >-
+      is:open
+      draft:false
+      author:@me
+      review:required
+      -review:changes_requested
+
+  - title: Merging and recently merged
+    filters: >-
+      is:merged
+      merged:>={{ nowModify "-1w" }}
+      -author:app/tortus-ci
+      -author:app/tortus-dependency-updater
+      sort:updated-desc
+
+  - title: Waiting for author
+    filters: >-
+      is:open
+      draft:false
+      reviewed-by:@me
+      -author:@me
+      -review-requested:@me
+
+  - title: All Open
+    filters: >-
+      is:open
+      draft:false
+      -author:app/tortus-dependency-updater
+      -author:app/tortus-ci
+
+  - title: All drafts
+    filters: >-
+      is:open
+      draft:true
+      -author:app/tortus-dependency-updater
+
+issuesSections:
+  - title: My Issues
+    filters: is:open author:@me
+  - title: Assigned
+    filters: is:open assignee:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+
+notificationsSections:
+  - title: All
+    filters: ""
+  - title: Created
+    filters: reason:author
+  - title: Participating
+    filters: reason:participating
+  - title: Mentioned
+    filters: reason:mention
+  - title: Review Requested
+    filters: reason:review-requested
+  - title: Assigned
+    filters: reason:assign
+  - title: Subscribed
+    filters: reason:subscribed
+  - title: Team Mentioned
+    filters: reason:team-mention
+
+repo:
+  branchesRefetchIntervalSeconds: 30
+  prsRefetchIntervalSeconds: 60
+
+defaults:
+  preview:
+    open: true
+    width: 0.45
+    height: 0.6
+    position: auto
+  prsLimit: 25
+  prApproveComment: LGTM
+  issuesLimit: 20
+  notificationsLimit: 20
+  view: prs
+  layout:
+    prs:
+      updatedAt:
+        width: 5
+      createdAt:
+        width: 5
+      repo:
+        width: 20
+      author:
+        width: 15
+      authorIcon:
+        hidden: false
+      labels:
+        width: 22
+        hidden: true
+      assignees:
+        width: 20
+        hidden: true
+      base:
+        width: 15
+        hidden: true
+      lines:
+        width: 15
+    issues:
+      updatedAt:
+        width: 5
+      createdAt:
+        width: 5
+      repo:
+        width: 15
+      creator:
+        width: 10
+      creatorIcon:
+        hidden: false
+      assignees:
+        width: 20
+        hidden: true
+  refetchIntervalMinutes: 30
+
+keybindings: {}
+repoPaths: {}
+theme:
+  ui:
+    sectionsShowCount: true
+    table:
+      showSeparator: true
+      compact: false
+pager:
+  diff: ""
+confirmQuit: false
+showAuthorIcons: true
+smartFilteringAtLaunch: true
+includeReadNotifications: true
