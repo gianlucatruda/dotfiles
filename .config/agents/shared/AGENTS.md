@@ -21,6 +21,13 @@ Always walk through two-way doors and show me after. Stop at one-way doors.
 - "No" is an acceptable answer to me too.
 - Once I open a one-way door, it stays open for that work, including for any subagent you hand it to (quote me). Come back only if the door turns out to be different from the one I opened: more at stake than I was told, a check failing, something I didn't know about.
 
+Never create hosted previews or share links unless I explicitly ask. This includes Claude Artifacts, ChatGPT Canvas, and similar platform-hosted outputs.
+
+- Default to local static files.
+- Serve locally in the browser when interactivity or state needs it.
+- Open the result in my default browser when done.
+- Tell me the file path / URL and confirm you opened it.
+
 ## Engineering work
 
 Prefer simple, direct, modular code that humans can easily read and maintain.
