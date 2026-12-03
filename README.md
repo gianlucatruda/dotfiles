@@ -141,23 +141,28 @@ brew bundle install --file ~/.config/homebrew/Brewfile
 brew update && brew upgrade llm && llm install -U llm-anthropic llm-ollama
 ```
 
-#### Manually syncing zen browser config files
+#### Back up and restore Zen keyboard shortcuts
 
-Manually check the local path (even on macOS) and use your `<profile_code>`, as this path may change (which is why I just do it manually. It's more of a backup than a true config).
-
-Sync browser to dotfiles (from within local `dotfiles` repo):
-
-```bash
-cp ~/Library/Application\ Support/zen/Profiles/<profile_code>.Default\ \(release\)/zen-keyboard-shortcuts.json .config/zen/zen-keyboard-shortcuts.json
-```
-
-Sync browser from dotfiles:
+Open `about:support` in Zen and find **Profile Folder**.
+Quit Zen before copying files.
+From the dotfiles root, set `zenprofile` to your profile folder.
+Run the backup or restore command in the same shell session.
 
 ```bash
-cp .config/zen/zen-keyboard-shortcuts.json ~/Library/Application\ Support/zen/Profiles/<profile_code>.Default\ \(release\)/zen-keyboard-shortcuts.json
+zenprofile="$HOME/Library/Application Support/zen/Profiles/<PROFILE_ID>.Default (release)"
 ```
 
-Note: Zen always re-formats the file, so it's a messy and manual backup more than a reliable config.
+Back up shortcuts.
+
+```bash
+cp -i "$zenprofile/customKeys.json" .config/zen/
+```
+
+Restore shortcuts.
+
+```bash
+cp -i .config/zen/customKeys.json "$zenprofile/"
+```
 
 ### SSH + GPG agent cache (manual)
 
@@ -310,7 +315,7 @@ Current tracked structure:
 │   │           ├── borne-before-plan1-left.vil
 │   │           └── borne-before-plan1-right.vil
 │   └── zen
-│       └── zen-keyboard-shortcuts.json
+│       └── customKeys.json
 ├── .gitignore
 ├── .gitignore_global
 ├── .vimrc
