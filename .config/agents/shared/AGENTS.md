@@ -25,8 +25,10 @@ Never create hosted previews or share links unless I explicitly ask. This includ
 
 - Default to local static files.
 - Serve locally in the browser when interactivity or state needs it.
-- Open the result in my default browser when done.
-- Tell me the file path / URL and confirm you opened it.
+- Default to local Markdown files for docs, plans, and agent handovers.
+- Only open visual or interactive deliverables in my default browser.
+- Never choose HTML solely to enable browser viewing.
+- Tell me the file path or URL. Confirm when you opened it.
 
 ## Engineering work
 
